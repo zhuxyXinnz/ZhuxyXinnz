@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZhuxyXinnz - Slime Isekai Memories Starter Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .light ::-webkit-scrollbar-thumb {
+            background: #d4d4d8;
+            border-radius: 4px;
+        }
+        .light ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1aa;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #18181b;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
+        }
+
+        /* --- STYLE KRISTAL BERLIAN 3D HTML/CSS --- */
+        .crystal-container {
+            transform: rotate(-15deg);
+            position: relative;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* Bentuk dasar kristal belah ketupat (Rhombus) */
+        .crystal {
+            background: linear-gradient(135deg, 
+                rgba(240, 253, 250, 0.95) 0%, 
+                rgba(165, 243, 252, 0.9) 25%, 
+                rgba(196, 181, 253, 0.8) 50%, 
+                rgba(254, 205, 211, 0.8) 75%, 
+                rgba(147, 197, 253, 0.9) 100%
+            );
+            clip-path: polygon(50% 0%, 100% 35%, 100% 65%, 50% 100%, 0% 65%, 0% 35%);
+            position: relative;
+            border-radius: 5px;
+        }
+
+        /* Efek Facet/Patahan Kristal di Bagian Dalam (Efek 3D) */
+        .crystal::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            right: 15%;
+            bottom: 15%;
+            background: linear-gradient(315deg, 
+                rgba(255, 255, 255, 0.8) 0%, 
+                rgba(125, 211, 252, 0.6) 40%, 
+                rgba(167, 139, 250, 0.5) 70%, 
+                rgba(251, 113, 133, 0.4) 100%
+            );
+            clip-path: polygon(50% 0%, 100% 35%, 100% 65%, 50% 100%, 0% 65%, 0% 35%);
+            filter: blur(1px);
+        }
+
+        /* Garis kilauan internal untuk menegaskan struktur potongan permata */
+        .crystal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 60%);
+            opacity: 0.8;
+        }
+
+        /* Tambahan shading halus di sisi luar untuk efek cembung */
+        .overlay-shading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0.2), transparent, rgba(0,0,0,0.15));
+            pointer-events: none;
+        }
+
+        /* Variasi Ukuran Kristal agar Fleksibel */
+        .crystal-xs {
+            filter: drop-shadow(0 0 6px rgba(165, 243, 252, 0.5));
+        }
+        .crystal-xs .crystal {
+            width: 12px;
+            height: 20px;
+        }
+
+        .crystal-sm {
+            filter: drop-shadow(0 0 10px rgba(165, 243, 252, 0.6));
+        }
+        .crystal-sm .crystal {
+            width: 24px;
+            height: 40px;
+        }
+
+        .crystal-lg {
+            filter: drop-shadow(0 0 18px rgba(165, 243, 252, 0.7));
+        }
+        .crystal-lg .crystal {
+            width: 44px;
+            height: 74px;
+        }
+
+        /* Slime Pulse Animation for Fallback SVG */
+        @keyframes slimeWobble {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.08, 0.92) translateY(5px); }
+        }
+        .slime-svg-container {
+            animation: slimeWobble 3s ease-in-out infinite;
+        }
+    </style>
+    <script>
+        // Tailwind dark mode configuration helper
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-50 text-neutral-800 dark:bg-[#0c0c0e] dark:text-neutral-200 antialiased min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0c0c0e]/95 backdrop-blur-md border-b border-neutral-100 dark:border-neutral-800 transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Toko -->
+            <div class="flex items-center space-x-3">
+                <div>
+                    <h1 class="font-black text-xl tracking-tight text-neutral-900 dark:text-white">ZhuxyXinnz</h1>
+                </div>
+            </div>
+
+            <!-- Kontrol Kanan (Theme, Bahasa, Keranjang, Kontak) -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                
+                <!-- Toggle Mode Gelap / Terang -->
+                <button onclick="toggleDarkMode()" class="p-2.5 rounded-full border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all text-neutral-700 dark:text-neutral-300" title="Toggle Theme">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+
+                <!-- Dropdown Ganti Bahasa -->
+                <div class="relative inline-block text-left" id="language-select-container">
+                    <button onclick="toggleLangDropdown()" class="flex items-center space-x-1.5 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 border border-neutral-200 dark:border-neutral-700 rounded-full px-3 py-2 text-xs font-bold transition-all text-neutral-800 dark:text-neutral-200">
+                        <span id="current-lang-flag" class="text-sm">🇮🇩</span>
+                        <span id="current-lang-text" class="hidden sm:inline">IND</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3 text-neutral-500"></i>
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-40 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-150 dark:border-neutral-800 shadow-xl py-1.5 z-50 animate-fade-in-down">
+                        <button onclick="changeLanguage('id')" class="w-full flex items-center space-x-3 px-4 py-2.5 text-xs text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-left">
+                            <span class="text-base">🇮🇩</span>
+                            <span class="font-bold">Indonesia</span>
+                        </button>
+                        <button onclick="changeLanguage('en')" class="w-full flex items-center space-x-3 px-4 py-2.5 text-xs text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-left">
+                            <span class="text-base">🇬🇧</span>
+                            <span class="font-bold">English</span>
+                        </button>
+                        <button onclick="changeLanguage('jp')" class="w-full flex items-center space-x-3 px-4 py-2.5 text-xs text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-left">
+                            <span class="text-base">🇯🇵</span>
+                            <span class="font-bold">日本語</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Keranjang Belanja -->
+                <button onclick="toggleCartModal()" class="relative p-2.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-full border border-neutral-200 dark:border-neutral-800 transition-all flex items-center justify-center text-neutral-700 dark:text-neutral-300">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span id="cart-count" class="absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#0c0c0e]">0</span>
+                </button>
+
+                <!-- Hubungi Admin Quick Link -->
+                <button onclick="toggleAdminModal()" class="hidden md:flex items-center space-x-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100 text-xs font-bold px-4 py-2.5 rounded-full shadow-sm transition-all">
+                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                    <span id="txt-nav-contact">Hubungi Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+
+        <!-- WELCOME BANNER & DESCRIPTION -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="max-w-4xl mx-auto bg-white dark:bg-neutral-900 rounded-[32px] border border-neutral-200 dark:border-neutral-800 p-6 sm:p-10 shadow-sm">
+                <div class="text-center pb-8 border-b border-neutral-100 dark:border-neutral-800">
+                    <span class="text-xs font-black tracking-widest text-blue-600 dark:text-blue-400 uppercase" id="txt-welcome-pre">SELAMAT DATANG DI</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-neutral-900 dark:text-white tracking-wider mt-1.5 mb-2" id="txt-welcome-title">ZHUXY XINNZ</h2>
+                    <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 font-semibold tracking-wide uppercase" id="txt-welcome-sub">Jual Akun Slime Isekai Memories Aman dan Terpercaya</p>
+                </div>
+
+                <!-- Warning Highlight -->
+                <div class="my-6 text-center">
+                    <a href="#product-catalog" class="inline-block text-sm sm:text-base font-bold text-rose-600 dark:text-rose-400 hover:underline tracking-wide transition-colors" id="txt-warning-link">
+                        SEBELUM MEMBELI HARAP BACA DESKRIPSI PRODUK / AKUN
+                    </a>
+                </div>
+
+                <!-- Cara Order & Metode Pembayaran -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+                    <div>
+                        <h3 class="text-base font-extrabold text-neutral-900 dark:text-white mb-4 flex items-center gap-2">
+                            <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i>
+                            <span id="txt-order-title">Cara Order :</span>
+                        </h3>
+                        <ol class="space-y-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-medium">
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-bold text-blue-600">1.</span>
+                                <span id="txt-step-1">Pilih Produk Akun Yang Ingin Dibeli.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-bold text-blue-600">2.</span>
+                                <span id="txt-step-2">Klik Keranjang Belanja Di Pojok Kanan Atas.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-bold text-blue-600">3.</span>
+                                <span id="txt-step-3" onclick="toggleAdminModal()" class="cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 transition-colors underline decoration-dotted">Chat Admin Melalui WhatsApp / Facebook.</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Metode Pembayaran dengan Logo -->
+                    <div class="bg-neutral-50 dark:bg-neutral-800/50 p-6 rounded-2xl border border-neutral-150 dark:border-neutral-800">
+                        <h4 class="text-xs font-black text-neutral-400 dark:text-neutral-500 uppercase tracking-widest mb-4 text-center" id="txt-pay-title">SUPPORT PAYMENT :</h4>
+                        
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <!-- DANA -->
+                            <div class="flex flex-col items-center justify-center bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-2.5 rounded-2xl shadow-sm transition-all hover:border-blue-500">
+                                <svg class="h-4 w-auto mb-1.5" viewBox="0 0 100 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.5 5H2.5V25H11.5C17.0 25 21.5 20.5 21.5 15C21.5 9.5 17.0 5 11.5 5Z" fill="#118EEA"/>
+                                    <path d="M37.5 5L30.5 25H36.5L38 20H45L46.5 25H52.5L45.5 5H37.5ZM41.5 10L44 16H39L41.5 10Z" fill="#118EEA"/>
+                                    <path d="M68.5 5V17L59.5 5H53.5V25H59.5V13L68.5 25H74.5V5H68.5Z" fill="#118EEA"/>
+                                    <path d="M91.5 5L84.5 25H90.5L92 20H99L100.5 25H105.5L98.5 5H91.5ZM95.5 10L98 16H93L95.5 10Z" fill="#118EEA"/>
+                                </svg>
+                                <span class="text-[9px] font-black tracking-widest text-neutral-800 dark:text-neutral-200">DANA</span>
+                            </div>
+
+                            <!-- GOPAY -->
+                            <div class="flex flex-col items-center justify-center bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-2.5 rounded-2xl shadow-sm transition-all hover:border-emerald-500">
+                                <svg class="h-4 w-auto mb-1.5" viewBox="0 0 100 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="15" cy="15" r="9" fill="#00AED6"/>
+                                    <circle cx="15" cy="15" r="4" fill="#FFFFFF"/>
+                                    <text x="31" y="22" font-family="sans-serif" font-weight="900" font-size="19" fill="#00AED6" letter-spacing="-1">gopay</text>
+                                </svg>
+                                <span class="text-[9px] font-black tracking-widest text-neutral-800 dark:text-neutral-200">GOPAY</span>
+                            </div>
+
+                            <!-- QRIS -->
+                            <div class="flex flex-col items-center justify-center bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-2.5 rounded-2xl shadow-sm transition-all hover:border-red-500">
+                                <svg class="h-4 w-auto mb-1.5" viewBox="0 0 100 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="5" y="5" width="20" height="20" rx="3" fill="#E11D48"/>
+                                    <rect x="9" y="9" width="6" height="6" fill="#FFFFFF"/>
+                                    <rect x="18" y="18" width="4" height="4" fill="#FFFFFF"/>
+                                    <text x="32" y="21" font-family="sans-serif" font-weight="900" font-size="16" fill="#E11D48" letter-spacing="0.5">QRIS</text>
+                                </svg>
+                                <span class="text-[9px] font-black tracking-widest text-neutral-800 dark:text-neutral-200">QRIS</span>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-neutral-400 dark:text-neutral-500 font-semibold mt-3 text-center" id="txt-pay-desc">Via Gopay / Dana / Qris</p>
+                    </div>
+                </div>
+
+                <!-- Info Stok & Jam CS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 pt-6 border-t border-neutral-100 dark:border-neutral-800">
+                    <div class="bg-neutral-50 dark:bg-neutral-800/50 p-6 rounded-2xl border border-neutral-150 dark:border-neutral-800">
+                        <h4 class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1" id="txt-info-stock-title">* Stok Akun</h4>
+                        <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-medium" id="txt-info-stock-desc">Silahkan Chat Admin Tentang Stok Akun Yang Ada.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-neutral-50 dark:bg-neutral-800/50 p-6 rounded-2xl border border-neutral-150 dark:border-neutral-800">
+                        <div class="text-blue-600 dark:text-blue-400">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider" id="txt-cs-title">LAYANAN CUSTOMER SERVICE</h4>
+                            <p class="text-xs sm:text-sm font-extrabold text-neutral-900 dark:text-white mt-0.5">8 AM ~ 12 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informasi Tambahan (Asia Server, Garansi 1 Bulan, dll) -->
+                <div class="mt-8 pt-8 border-t border-neutral-150 dark:border-neutral-800">
+                    <h3 class="text-base font-black text-neutral-900 dark:text-white tracking-wider mb-6" id="txt-add-info-title">INFORMASI TAMBAHAN</h3>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                <i data-lucide="globe" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[9px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider" id="txt-add-server">Detail Server</h4>
+                                <p class="text-xs font-bold text-neutral-800 dark:text-neutral-200">Asia Server</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[9px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider" id="txt-add-login">Sistem Login</h4>
+                                <p class="text-xs font-bold text-neutral-800 dark:text-neutral-200" id="txt-add-login-desc">Login Via Data Transfer</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[9px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider" id="txt-add-warranty">Garansi Akun</h4>
+                                <p class="text-xs font-bold text-neutral-800 dark:text-neutral-200" id="txt-add-warranty-desc">Garansi : 1 Bulan</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[9px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider" id="txt-add-char">Spesifikasi</h4>
+                                <p class="text-xs font-bold text-neutral-800 dark:text-neutral-200" id="txt-add-char-desc">Character ★5 Random</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Game Section -->
+                <div class="mt-8 pt-8 border-t border-neutral-150 dark:border-neutral-800">
+                    <h3 class="text-xs font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest mb-4 text-center" id="txt-dl-title">DOWNLOAD GAME :</h3>
+                    <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+                        <a href="https://play.google.com/store/apps/details?id=com.bandainamcoent.tensuramrkopt" target="_blank" class="flex items-center justify-center gap-2 bg-neutral-900 dark:bg-neutral-800 hover:bg-neutral-800 dark:hover:bg-neutral-700 text-white font-bold py-3 px-4 rounded-2xl text-xs transition-all shadow-sm">
+                            <i data-lucide="play" class="w-3.5 h-3.5 text-blue-400"></i>
+                            <span>Android</span>
+                        </a>
+                        <a href="https://apps.apple.com/app/that-time-i-got-reincarnated-as-a-slime-isekai-memories/id1565230563" target="_blank" class="flex items-center justify-center gap-2 bg-neutral-900 dark:bg-neutral-800 hover:bg-neutral-800 dark:hover:bg-neutral-700 text-white font-bold py-3 px-4 rounded-2xl text-xs transition-all shadow-sm">
+                            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-blue-400"></i>
+                            <span>iOS</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STORE & PRODUCTS SECTION -->
+        <section id="product-catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            
+            <!-- DEVICE SELECTOR BANNER -->
+            <div class="max-w-md mx-auto bg-neutral-100 dark:bg-neutral-900 p-5 rounded-3xl border border-neutral-200 dark:border-neutral-800 mb-8 shadow-sm text-center">
+                <p class="text-xs font-extrabold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-2.5" id="txt-global-device">PILIH OPSI DEVICE ANDA SAAT INI :</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setGlobalDevice('android')" id="btn-device-android" class="flex items-center justify-center space-x-2 py-3 px-4 rounded-2xl text-xs font-bold border transition-all bg-white border-blue-600 text-blue-600 shadow-sm">
+                        <i data-lucide="android" class="w-4 h-4"></i>
+                        <span>ANDROID</span>
+                    </button>
+                    <button onclick="setGlobalDevice('ios')" id="btn-device-ios" class="flex items-center justify-center space-x-2 py-3 px-4 rounded-2xl text-xs font-bold border transition-all bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        <span>iOS (iPhone/iPad)</span>
+                    </button>
+                </div>
+                <div class="mt-3 flex items-center justify-start space-x-1.5 text-[11px] text-amber-600 dark:text-amber-400 font-semibold bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-xl border border-amber-100 dark:border-amber-900/40 text-left">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+                    <span id="txt-device-warning">⚠️PERINGAT : Pilihlah Device Anda Saat Ini Dengan Benar ,Jika Salah Akun Tidak Bisa Dipakai!</span>
+                </div>
+            </div>
+
+            <!-- SEARCH AND ADVANCED FILTER CONTROL PANEL -->
+            <div class="max-w-4xl mx-auto bg-white dark:bg-neutral-900 rounded-[28px] border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 mb-10 shadow-sm">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                    <!-- Search Bar -->
+                    <div class="relative flex-grow">
+                        <span class="absolute inset-y-0 left-3.5 flex items-center text-neutral-400 dark:text-neutral-500">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </span>
+                        <input type="text" id="filter-search" oninput="handleFilterChange()" placeholder="Cari kode akun atau spesifikasi..." class="w-full pl-10 pr-4 py-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl text-xs font-bold text-neutral-800 dark:text-neutral-100 focus:outline-none focus:border-blue-500">
+                    </div>
+                    <!-- Sort Selection -->
+                    <div class="w-full sm:w-56">
+                        <select id="filter-sort" onchange="handleFilterChange()" class="w-full py-2.5 px-3 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl text-xs font-bold text-neutral-800 dark:text-neutral-100 focus:outline-none focus:border-blue-500">
+                            <option value="default" id="opt-sort-default">Urutan Standar</option>
+                            <option value="price-asc" id="opt-sort-asc">Harga: Terendah ke Tertinggi</option>
+                            <option value="price-desc" id="opt-sort-desc">Harga: Tertinggi ke Terendah</option>
+                            <option value="crystal-desc" id="opt-sort-crystal">Kristal Terbanyak</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Custom Range Slider Filters -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 pt-4 border-t border-neutral-100 dark:border-neutral-800">
+                    <!-- Magic Crystals Filter -->
+                    <div class="flex flex-col gap-1.5">
+                        <div class="flex justify-between text-xs font-bold text-neutral-500">
+                            <span id="lbl-filter-crystal">Min. Magic Crystals</span>
+                            <span id="val-filter-crystal" class="text-blue-600 dark:text-blue-400">0</span>
+                        </div>
+                        <input type="range" id="filter-crystal-slider" min="0" max="20000" step="500" value="0" oninput="updateCrystalValueLabel(); handleFilterChange()" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    </div>
+
+                    <!-- Character stars filter -->
+                    <div class="flex flex-col gap-1.5">
+                        <div class="flex justify-between text-xs font-bold text-neutral-500">
+                            <span id="lbl-filter-stars">Min. ★5 Characters</span>
+                            <span id="val-filter-stars" class="text-blue-600 dark:text-blue-400">20+</span>
+                        </div>
+                        <input type="range" id="filter-stars-slider" min="20" max="60" step="10" value="20" oninput="updateStarsValueLabel(); handleFilterChange()" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRID AKUN -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16" id="product-grid">
+                <!-- Slot Akun will render here via JS -->
+            </div>
+            
+            <!-- EMPTY STATE FOR GRID -->
+            <div id="product-empty-state" class="hidden text-center py-16 flex flex-col items-center justify-center">
+                <div class="w-16 h-16 bg-neutral-100 dark:bg-neutral-800 rounded-full flex items-center justify-center text-neutral-400 mb-3.5">
+                    <i data-lucide="package-open" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-base font-bold text-neutral-800 dark:text-white" id="txt-no-product">Akun Tidak Ditemukan</h3>
+                <p class="text-xs text-neutral-400 mt-1" id="txt-no-product-sub">Silahkan sesuaikan slider filter atau ketik pencarian lainnya.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-neutral-900 border-t border-neutral-100 dark:border-neutral-800 py-10 mt-auto transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+            <p class="text-[10px] sm:text-xs text-neutral-400 font-bold tracking-widest uppercase text-center" id="txt-copyright">
+                &copy; 2026 ZHUXY XINNZ - ALL RIGHTS RESERVED
+            </p>
+        </div>
+    </footer>
+
+    <!-- MODAL HUBUNGI ADMIN -->
+    <div id="admin-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="flex items-center justify-center min-h-screen p-4 text-center sm:p-0">
+            <div onclick="toggleAdminModal()" class="fixed inset-0 bg-neutral-950/80 backdrop-blur-md transition-opacity"></div>
+
+            <div class="relative inline-block align-middle bg-[#0e0e11] rounded-[32px] text-center overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:max-w-md sm:w-full border border-neutral-800 p-8">
+                
+                <button onclick="toggleAdminModal()" class="absolute right-6 top-6 text-neutral-500 hover:text-neutral-300 p-1 rounded-full hover:bg-white/5 transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Glowing Chat Icon -->
+                <div class="flex justify-center mb-6 mt-4">
+                    <div class="w-16 h-16 rounded-3xl border-2 border-cyan-400 flex items-center justify-center text-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.45)]">
+                        <i data-lucide="message-square" class="w-8 h-8"></i>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-black text-cyan-400 tracking-wider uppercase mb-1" id="txt-admin-modal-title">
+                    INFORMASI ADMIN
+                </h3>
+                <p class="text-[10px] text-neutral-400 font-bold tracking-widest uppercase mb-8" id="txt-admin-modal-sub">
+                    PILIH PLATFORM UNTUK MENGHUBUNGI KAMI
+                </p>
+
+                <!-- Platform Buttons -->
+                <div class="space-y-4 text-left">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/6282322646116?text=Halo%20Admin%20ZhuxyXinnz%2C%20saya%20tertarik%20dengan%20akun%20starter%20Slime%20Isekai%20Memories." target="_blank" class="flex items-center justify-between p-4.5 bg-[#0b1c14] border border-emerald-500/30 hover:border-emerald-500/60 rounded-2xl transition-all group">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-[9px] font-black text-neutral-500 tracking-widest uppercase">WHATSAPP</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-neutral-100 mt-0.5 tracking-wide">+62 823-2264-6116</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500 group-hover:text-emerald-400 transition-colors"></i>
+                    </a>
+
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/ZhuxyXinnz" target="_blank" class="flex items-center justify-between p-4.5 bg-[#0b172a] border border-blue-500/30 hover:border-blue-500/60 rounded-2xl transition-all group">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                                <i data-lucide="facebook" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-[9px] font-black text-neutral-500 tracking-widest uppercase">FACEBOOK</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-neutral-100 mt-0.5 tracking-wide">@Zhuxy Xinnz</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500 group-hover:text-blue-400 transition-colors"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KERANJANG BELANJA -->
+    <div id="cart-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="flex items-center justify-center min-h-screen p-4 text-center sm:p-0">
+            <div onclick="toggleCartModal()" class="fixed inset-0 bg-neutral-900/60 dark:bg-neutral-950/80 backdrop-blur-sm transition-opacity"></div>
+
+            <div class="relative inline-block align-bottom bg-white dark:bg-neutral-900 rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-neutral-100 dark:border-neutral-800">
+                <div class="bg-white dark:bg-neutral-900 px-6 pt-6 pb-4 sm:p-6 sm:pb-4">
+                    <div class="flex items-center justify-between pb-4 border-b border-neutral-100 dark:border-neutral-800">
+                        <h3 class="text-lg font-bold text-neutral-900 dark:text-white flex items-center space-x-2">
+                            <i data-lucide="shopping-bag" class="w-5 h-5 text-blue-600"></i>
+                            <span id="txt-cart-title">Keranjang Belanja Anda</span>
+                        </h3>
+                        <button onclick="toggleCartModal()" class="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300 p-1 rounded-full hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Items List -->
+                    <div id="cart-items" class="mt-4 space-y-4 max-h-[300px] overflow-y-auto pr-1">
+                        <!-- Items rendered via JS -->
+                    </div>
+
+                    <!-- Ringkasan Harga -->
+                    <div class="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800">
+                        <div class="flex justify-between text-sm text-neutral-500 dark:text-neutral-400">
+                            <span id="txt-total-items">Total Akun</span>
+                            <span id="cart-total-count" class="font-bold text-neutral-800 dark:text-neutral-200">0</span>
+                        </div>
+                        <div class="flex justify-between text-base font-black text-neutral-900 dark:text-white mt-2">
+                            <span id="txt-total-price">Total Tagihan</span>
+                            <span id="cart-total-price">RP 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Catatan Transfer PENTING -->
+                    <div class="mt-4 p-3 bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-100 dark:border-amber-900/40 text-[11px] text-amber-700 dark:text-amber-400 flex items-start space-x-2">
+                        <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="font-bold" id="txt-warning-cart-title">⚠️PENTING :</span>
+                            <span id="txt-warning-cart-desc">Pastikan pilihan device anda di keranjang sudah benar sebelum checkout agar akun anda aman!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Checkout & Bayar -->
+                <div class="bg-neutral-50 dark:bg-neutral-800/40 px-6 py-4 sm:px-6 flex flex-col gap-2.5">
+                    <p class="text-center text-[11px] text-neutral-400 dark:text-neutral-500 font-medium" id="txt-checkout-method">Pilih metode checkout untuk menghubungi admin secara otomatis:</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="checkout('wa')" class="inline-flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md transition-colors text-xs">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>WhatsApp</span>
+                        </button>
+                        <button onclick="checkout('fb')" class="inline-flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md transition-colors text-xs">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                            <span>Facebook</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFIKASI TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-neutral-900 dark:bg-neutral-800 text-white dark:text-neutral-100 px-5 py-3.5 rounded-2xl shadow-xl flex items-center space-x-3 text-xs font-semibold">
+            <span id="toast-icon" class="text-base">✨</span>
+            <span id="toast-message">Item berhasil ditambahkan!</span>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Data Multi-Bahasa
+        const translations = {
+            id: {
+                txtNavContact: "Hubungi Admin",
+                badgeHero: "🛡️ Toko Starter Terpercaya & Tercepat",
+                txtGlobalDevice: "PILIH OPSI DEVICE ANDA SAAT INI :",
+                txtDeviceWarning: "⚠️PERINGAT : Pilihlah Device Anda Saat Ini Dengan Benar ,Jika Salah Akun Tidak Bisa Dipakai!",
+                txtCopyright: "&copy; 2026 ZHUXY XINNZ - ALL RIGHTS RESERVED",
+                txtCartTitle: "Keranjang Belanja Anda",
+                txtTotalItems: "Total Akun",
+                txtTotalPrice: "Total Tagihan",
+                txtWarningCartTitle: "⚠️PENTING :",
+                txtWarningCartDesc: "Pastikan pilihan device anda di keranjang sudah benar sebelum checkout agar akun anda aman!",
+                txtCheckoutMethod: "Pilih metode checkout untuk menghubungi admin secara otomatis:",
+                txtAddCart: "Masukkan Keranjang",
+                toastAdded: "Berhasil ditambahkan ke keranjang!",
+                toastRemoved: "Berhasil dihapus dari keranjang!",
+                cartEmpty: "Keranjang belanja Anda masih kosong.",
+                deviceChange: "Device diubah ke",
+                character: "Karakter ★5",
+                server: "Server",
+                txtStockBadge: "Stok",
+                
+                // Elemen Panduan baru berdasarkan Screenshot
+                txtWelcomePre: "SELAMAT DATANG DI",
+                txtWelcomeTitle: "ZHUXY XINNZ",
+                txtWelcomeSub: "Jual Akun Slime Isekai Memories Aman dan Terpercaya",
+                txtWarningLink: "SEBELUM MEMBELI HARAP BACA DESKRIPSI PRODUK / AKUN",
+                txtOrderTitle: "Cara Order :",
+                txtStep1: "Pilih Produk Akun Yang Ingin Dibeli.",
+                txtStep2: "Klik Keranjang Belanja Di Pojok Kanan Atas.",
+                txtStep3: "Chat Admin Melalui WhatsApp / Facebook.",
+                txtPayTitle: "SUPPORT PAYMENT :",
+                txtPayDesc: "Via Gopay / Dana / Qris",
+                txtInfoStockTitle: "* Stok Akun",
+                txtInfoStockDesc: "Silahkan Chat Admin Tentang Stok Akun Yang Ada.",
+                txtCsTitle: "LAYANAN CUSTOMER SERVICE",
+                txtAddInfoTitle: "INFORMASI TAMBAHAN",
+                txtAddServer: "Detail Server",
+                txtAddLogin: "Sistem Login",
+                txtAddLoginDesc: "Login Via Data Transfer",
+                txtAddWarranty: "Garansi Akun",
+                txtAddWarrantyDesc: "Garansi : 1 Bulan",
+                txtAddChar: "Spesifikasi",
+                txtAddCharDesc: "Character ★5 Random",
+                txtDlTitle: "DOWNLOAD GAME :",
+
+                // Ganti Bahasa Untuk Modal Hubungi Admin Baru
+                txtAdminModalTitle: "INFORMASI ADMIN",
+                txtAdminModalSub: "PILIH PLATFORM UNTUK MENGHUBUNGI KAMI",
+
+                // New Search & Filter Translations
+                lblFilterCrystal: "Min. Magic Crystals",
+                lblFilterStars: "Min. ★5 Characters",
+                optSortDefault: "Urutan Standar",
+                optSortAsc: "Harga: Terendah ke Tertinggi",
+                optSortDesc: "Harga: Tertinggi ke Terendah",
+                optSortCrystal: "Kristal Terbanyak",
+                placeholderSearch: "Cari kode akun atau spesifikasi...",
+                txtNoProduct: "Akun Tidak Ditemukan",
+                txtNoProductSub: "Silahkan sesuaikan slider filter atau ketik pencarian lainnya."
+            },
+            en: {
+                txtNavContact: "Contact Admin",
+                badgeHero: "🛡️ Trusted & Fastest Starter Store",
+                txtGlobalDevice: "SELECT YOUR CURRENT DEVICE OPTION :",
+                txtDeviceWarning: "⚠️WARNING: Choose your current device correctly, if wrong, the account cannot be used!",
+                txtCopyright: "&copy; 2026 ZHUXY XINNZ - ALL RIGHTS RESERVED",
+                txtCartTitle: "Your Shopping Cart",
+                txtTotalItems: "Total Accounts",
+                txtTotalPrice: "Total Bill",
+                txtWarningCartTitle: "⚠️IMPORTANT:",
+                txtWarningCartDesc: "Make sure your device choice in the cart is correct before checkout to keep your account safe!",
+                txtCheckoutMethod: "Select checkout method to contact the admin automatically:",
+                txtAddCart: "Add to Cart",
+                toastAdded: "Added to cart successfully!",
+                toastRemoved: "Removed from cart successfully!",
+                cartEmpty: "Your cart is empty.",
+                deviceChange: "Device switched to",
+                character: "★5 Characters",
+                server: "Server",
+                txtStockBadge: "Stock",
+
+                // Elemen Panduan baru berdasarkan Screenshot (EN)
+                txtWelcomePre: "WELCOME TO",
+                txtWelcomeTitle: "ZHUXY XINNZ",
+                txtWelcomeSub: "Selling Safe and Trusted Slime Isekai Memories Accounts",
+                txtWarningLink: "BEFORE BUYING PLEASE READ THE PRODUCT / ACCOUNT DESCRIPTION",
+                txtOrderTitle: "How to Order :",
+                txtStep1: "Select the Account Product You Want to Buy.",
+                txtStep2: "Click Shopping Cart In The Top Right Corner.",
+                txtStep3: "Chat with Admin via WhatsApp / Facebook.",
+                txtPayTitle: "SUPPORT PAYMENT :",
+                txtPayDesc: "Via Gopay / Dana / Qris",
+                txtInfoStockTitle: "* Account Stock",
+                txtInfoStockDesc: "Please Chat Admin Regarding Available Account Stock.",
+                txtCsTitle: "CUSTOMER SERVICE HOURS",
+                txtAddInfoTitle: "ADDITIONAL INFORMATION",
+                txtAddServer: "Server Details",
+                txtAddLogin: "Login System",
+                txtAddLoginDesc: "Login via Data Transfer",
+                txtAddWarranty: "Account Warranty",
+                txtAddWarrantyDesc: "Warranty : 1 Month",
+                txtAddChar: "Specification",
+                txtAddCharDesc: "Character ★5 Random",
+                txtDlTitle: "DOWNLOAD GAME :",
+
+                // Ganti Bahasa Untuk Modal Hubungi Admin Baru
+                txtAdminModalTitle: "ADMIN INFORMATION",
+                txtAdminModalSub: "SELECT PLATFORM TO CONTACT US",
+
+                // New Search & Filter Translations
+                lblFilterCrystal: "Min. Magic Crystals",
+                lblFilterStars: "Min. ★5 Characters",
+                optSortDefault: "Default Sorting",
+                optSortAsc: "Price: Low to High",
+                optSortDesc: "Price: High to Low",
+                optSortCrystal: "Most Crystals First",
+                placeholderSearch: "Search account code or specs...",
+                txtNoProduct: "No Accounts Found",
+                txtNoProductSub: "Please adjust your filters or search for another query."
+            },
+            jp: {
+                txtNavContact: "管理者に連絡",
+                badgeHero: "🛡️ 信頼のおける最速スターターショップ",
+                txtGlobalDevice: "現在のデバイスオプションを選択してください：",
+                txtDeviceWarning: "⚠️警告：現在のデバイスを正しく選択してください。間違っている場合、アカウントを使用できません！",
+                txtCopyright: "&copy; 2026 ZHUXY XINNZ - ALL RIGHTS RESERVED",
+                txtCartTitle: "ショッピングカート",
+                txtTotalItems: "合計アカウント数",
+                txtTotalPrice: "合計金額",
+                txtWarningCartTitle: "⚠️重要:",
+                txtWarningCartDesc: "チェックアウト前にカート内のデバイス選択が正しいか確認してください！アカウントの安全のため！",
+                txtCheckoutMethod: "チェックアウト方法を選択し、自動で管理者に連絡します:",
+                txtAddCart: "カートに入れる",
+                toastAdded: "カートに追加しました！",
+                toastRemoved: "カートから削除しました！",
+                cartEmpty: "カートが空です。",
+                deviceChange: "デバイスが切り替わりました:",
+                character: "★5 キャラクター",
+                server: "サーバー",
+                txtStockBadge: "在庫",
+
+                // Elemen Panduan baru berdasarkan Screenshot (JP)
+                txtWelcomePre: "ようこそ",
+                txtWelcomeTitle: "ZHUXY XINNZ",
+                txtWelcomeSub: "安全で信頼できる転スラまおりゅうアカウント販売店",
+                txtWarningLink: "購入前に必ず商品・アカウント説明をお読みください",
+                txtOrderTitle: "注文方法 :",
+                txtStep1: "購入したいアカウント商品を選択します。",
+                txtStep2: "右上隅 of ショッピングカートをクリックします。",
+                txtStep3: "WhatsApp / Facebookで管理者に連絡します。",
+                txtPayTitle: "SUPPORT PAYMENT :",
+                txtPayDesc: "Gopay / Dana / Qris 経由",
+                txtInfoStockTitle: "* アカウント在庫",
+                txtInfoStockDesc: "利用可能な在庫については管理者にチャットでお問い合わせください。",
+                txtCsTitle: "カスタマーサポート時間",
+                txtAddInfoTitle: "追加情報",
+                txtAddServer: "サーバー詳細",
+                txtAddLogin: "ログイン方法",
+                txtAddLoginDesc: "データ移行（データ引き継ぎ）によるログイン",
+                txtAddWarranty: "アカウント保証",
+                txtAddWarrantyDesc: "保証：1ヶ月間",
+                txtAddChar: "仕様",
+                txtAddCharDesc: "★5キャラクターランダム",
+                txtDlTitle: "ゲームダウンロード :",
+
+                // Ganti Bahasa Untuk Modal Hubungi Admin Baru
+                txtAdminModalTitle: "管理者情報",
+                txtAdminModalSub: "プラットフォームを選択してお問い合わせください",
+
+                // New Search & Filter Translations
+                lblFilterCrystal: "最少魔晶石",
+                lblFilterStars: "最少 ★5 キャラクター",
+                optSortDefault: "標準並べ替え",
+                optSortAsc: "価格の安い順",
+                optSortDesc: "価格の高い順",
+                optSortCrystal: "魔晶石の多い順",
+                placeholderSearch: "アカウントコードやキーワードで検索...",
+                txtNoProduct: "アカウントが見つかりません",
+                txtNoProductSub: "フィルタを調整するか、別のキーワードを試してください。"
+            }
+        };
+
+        // Custom responsive inline fallback SVG representing Rimuru in Slime form
+        const fallbackSlimeSVG = `
+            <div class="w-full h-full flex flex-col justify-center items-center py-5 select-none bg-blue-50/50 dark:bg-blue-950/20">
+                <div class="slime-svg-container w-24 h-20 mb-2">
+                    <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <!-- Slime body -->
+                        <path d="M10 50C10 25 35 15 50 15C65 15 90 25 90 50C90 68 78 75 50 75C22 75 10 68 10 50Z" fill="url(#slimeGrad)" />
+                        <!-- Shiny spot -->
+                        <ellipse cx="35" cy="30" rx="12" ry="6" transform="rotate(-15 35 30)" fill="white" opacity="0.4" />
+                        <!-- Eyes -->
+                        <path d="M32 45C34 43 38 43 40 45" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" />
+                        <path d="M60 45C62 43 66 43 68 45" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" />
+                        <!-- Cute blush -->
+                        <circle cx="28" cy="51" r="4" fill="#fb7185" opacity="0.6" />
+                        <circle cx="72" cy="51" r="4" fill="#fb7185" opacity="0.6" />
+                        
+                        <defs>
+                            <linearGradient id="slimeGrad" x1="50" y1="15" x2="50" y2="75" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#a5f3fc" />
+                                <stop offset="1" stop-color="#38bdf8" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="font-extrabold text-xs text-blue-600 dark:text-blue-400 tracking-wider">SLIME STARTER ACT</span>
+            </div>
+        `;
+
+        // Data Akun Starter (Semua gambar slide ke-2 / indeks 1 diubah menggunakan URL gambar screenshot detail yang baru)
+        const products = [
+            { 
+                id: 1, 
+                code: "SIM-STARTER-001", 
+                crystal: 12500, 
+                stars: 20, 
+                server: "Asia", 
+                price: 50000, 
+                stock: 100,
+                activeImageIndex: 0,
+                images: [
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co.com/k2kRG2r7/Screenshot-2026-06-09-11-18-53-749-com-android-chrome.png" class="w-full h-full object-cover" alt="Rimuru Starter" />
+                    </div>`,
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co/xtmFvSTS/Screenshot-2026-06-09-17-22-30-354-com-miui-gallery.png" class="w-full h-full object-cover" alt="Rimuru Starter Detail" />
+                    </div>`
+                ]
+            },
+            { 
+                id: 2, 
+                code: "SIM-STARTER-002", 
+                crystal: 14000, 
+                stars: 30, 
+                server: "Asia", 
+                price: 70000, 
+                stock: 100,
+                activeImageIndex: 0,
+                images: [
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co.com/k2kRG2r7/Screenshot-2026-06-09-11-18-53-749-com-android-chrome.png" class="w-full h-full object-cover" alt="Rimuru Starter" />
+                    </div>`,
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co/xtmFvSTS/Screenshot-2026-06-09-17-22-30-354-com-miui-gallery.png" class="w-full h-full object-cover" alt="Rimuru Starter Detail" />
+                    </div>`
+                ]
+            },
+            { 
+                id: 3, 
+                code: "SIM-STARTER-003", 
+                crystal: 15000, 
+                stars: 40, 
+                server: "Asia", 
+                price: 90000, 
+                stock: 100,
+                activeImageIndex: 0,
+                images: [
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co.com/k2kRG2r7/Screenshot-2026-06-09-11-18-53-749-com-android-chrome.png" class="w-full h-full object-cover" alt="Rimuru Starter" />
+                    </div>`,
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co/xtmFvSTS/Screenshot-2026-06-09-17-22-30-354-com-miui-gallery.png" class="w-full h-full object-cover" alt="Rimuru Starter Detail" />
+                    </div>`
+                ]
+            },
+            { 
+                id: 4, 
+                code: "SIM-STARTER-004", 
+                crystal: 16500, 
+                stars: 50, 
+                server: "Asia", 
+                price: 110000, 
+                stock: 100,
+                activeImageIndex: 0,
+                images: [
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co.com/k2kRG2r7/Screenshot-2026-06-09-11-18-53-749-com-android-chrome.png" class="w-full h-full object-cover" alt="Rimuru Starter" />
+                    </div>`,
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co/xtmFvSTS/Screenshot-2026-06-09-17-22-30-354-com-miui-gallery.png" class="w-full h-full object-cover" alt="Rimuru Starter Detail" />
+                    </div>`
+                ]
+            },
+            { 
+                id: 5, 
+                code: "SIM-STARTER-005", 
+                crystal: 17000, 
+                stars: 60, 
+                server: "Asia", 
+                price: 125000, 
+                stock: 100,
+                activeImageIndex: 0,
+                images: [
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co.com/k2kRG2r7/Screenshot-2026-06-09-11-18-53-749-com-android-chrome.png" class="w-full h-full object-cover" alt="Rimuru Starter" />
+                    </div>`,
+                    `<div class="w-full h-full select-none bg-neutral-100 dark:bg-neutral-850">
+                        <img src="https://i.ibb.co/xtmFvSTS/Screenshot-2026-06-09-17-22-30-354-com-miui-gallery.png" class="w-full h-full object-cover" alt="Rimuru Starter Detail" />
+                    </div>`
+                ]
+            }
+        ];
+
+        // State Aplikasi
+        let currentLang = 'id';
+        let globalDevice = 'android'; // 'android' atau 'ios'
+        let cart = []; // Array of { product: object, device: string, uniqueId: number }
+
+        // Inisialisasi on Load
+        window.onload = function() {
+            // Apply theme from local storage or default to dark
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+
+            lucide.createIcons();
+            renderProducts();
+            updateCartCount();
+
+            // Sembunyikan dropdown bahasa jika klik di luar area
+            document.addEventListener('click', function(e) {
+                const container = document.getElementById('language-select-container');
+                if (container && !container.contains(e.target)) {
+                    const dropdown = document.getElementById('lang-dropdown');
+                    if (dropdown) dropdown.classList.add('hidden');
+                }
+            });
+        };
+
+        // Dark/Light Mode toggle
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Ganti Bahasa
+        function toggleLangDropdown() {
+            const dropdown = document.getElementById('lang-dropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        }
+
+        // Buka/Tutup Modal Hubungi Admin (Informasi Admin)
+        function toggleAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            if (modal) modal.classList.toggle('hidden');
+        }
+
+        // Live Filter Handlers
+        function updateCrystalValueLabel() {
+            const val = document.getElementById('filter-crystal-slider').value;
+            document.getElementById('val-filter-crystal').textContent = Number(val).toLocaleString() + "+";
+        }
+
+        // Stars filter label update
+        function updateStarsValueLabel() {
+            const val = document.getElementById('filter-stars-slider').value;
+            document.getElementById('val-filter-stars').textContent = val + "+";
+        }
+
+        // Filter change listener
+        function handleFilterChange() {
+            renderProducts();
+        }
+
+        // Ganti Bahasa & Update DOM Element teks dengan aman (Safe Check)
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const langDropdown = document.getElementById('lang-dropdown');
+            if (langDropdown) langDropdown.classList.add('hidden');
+
+            // Update UI Flag & Label Header
+            const flagMap = { id: '🇮🇩', en: '🇬🇧', jp: '🇯🇵' };
+            const labelMap = { id: 'IND', en: 'EN', jp: 'JP' };
+            
+            const flagEl = document.getElementById('current-lang-flag');
+            if (flagEl) flagEl.textContent = flagMap[lang];
+            const textEl = document.getElementById('current-lang-text');
+            if (textEl) textEl.textContent = labelMap[lang];
+
+            // Terjemahkan elemen statis
+            const t = translations[lang];
+            
+            const setTxt = (id, val, isHtml = false) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (isHtml) el.innerHTML = val;
+                    else el.textContent = val;
+                }
+            };
+
+            const setAttr = (id, attr, val) => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute(attr, val);
+            };
+
+            setTxt('txt-nav-contact', t.txtNavContact);
+            setTxt('txt-global-device', t.txtGlobalDevice);
+            setTxt('txt-device-warning', t.txtDeviceWarning);
+            setTxt('txt-copyright', t.txtCopyright, true);
+            
+            // Elemen Modal Keranjang
+            setTxt('txt-cart-title', t.txtCartTitle);
+            setTxt('txt-total-items', t.txtTotalItems);
+            setTxt('txt-total-price', t.txtTotalPrice);
+            setTxt('txt-warning-cart-title', t.txtWarningCartTitle);
+            setTxt('txt-warning-cart-desc', t.txtWarningCartDesc);
+            setTxt('txt-checkout-method', t.txtCheckoutMethod);
+
+            // Terjemahkan elemen baru dari panduan (Screenshot)
+            setTxt('txt-welcome-pre', t.txtWelcomePre);
+            setTxt('txt-welcome-title', t.txtWelcomeTitle);
+            setTxt('txt-welcome-sub', t.txtWelcomeSub);
+            setTxt('txt-warning-link', t.txtWarningLink);
+            setTxt('txt-order-title', t.txtOrderTitle);
+            setTxt('txt-step-1', t.txtStep1);
+            setTxt('txt-step-2', t.txtStep2);
+            setTxt('txt-step-3', t.txtStep3);
+            setTxt('txt-pay-title', t.txtPayTitle);
+            setTxt('txt-pay-desc', t.txtPayDesc);
+            setTxt('txt-info-stock-title', t.txtInfoStockTitle);
+            setTxt('txt-info-stock-desc', t.txtInfoStockDesc);
+            setTxt('txt-cs-title', t.txtCsTitle);
+            setTxt('txt-add-info-title', t.txtAddInfoTitle);
+            setTxt('txt-add-server', t.txtAddServer);
+            setTxt('txt-add-login', t.txtAddLogin);
+            setTxt('txt-add-login-desc', t.txtAddLoginDesc);
+            setTxt('txt-add-warranty', t.txtAddWarranty);
+            setTxt('txt-add-warranty-desc', t.txtAddWarrantyDesc);
+            setTxt('txt-add-char', t.txtAddChar);
+            setTxt('txt-add-char-desc', t.txtAddCharDesc);
+            setTxt('txt-dl-title', t.txtDlTitle);
+
+            // Modal Hubungi Admin Terjemahan
+            setTxt('txt-admin-modal-title', t.txtAdminModalTitle);
+            setTxt('txt-admin-modal-sub', t.txtAdminModalSub);
+
+            // New translation bindings
+            setTxt('lbl-filter-crystal', t.lblFilterCrystal);
+            setTxt('lbl-filter-stars', t.lblFilterStars);
+            setTxt('opt-sort-default', t.optSortDefault);
+            setTxt('opt-sort-asc', t.optSortAsc);
+            setTxt('opt-sort-desc', t.optSortDesc);
+            setTxt('opt-sort-crystal', t.optSortCrystal);
+            setTxt('txt-no-product', t.txtNoProduct);
+            setTxt('txt-no-product-sub', t.txtNoProductSub);
+            setAttr('filter-search', 'placeholder', t.placeholderSearch);
+
+            // Update range indicators dynamically
+            updateCrystalValueLabel();
+            updateStarsValueLabel();
+
+            // Render ulang produk & keranjang untuk bahasa baru
+            renderProducts();
+            renderCartItems();
+        }
+
+        // Set Device Global
+        function setGlobalDevice(device) {
+            globalDevice = device;
+            const btnAndroid = document.getElementById('btn-device-android');
+            const btnIos = document.getElementById('btn-device-ios');
+
+            if (device === 'android') {
+                if (btnAndroid) btnAndroid.className = "flex items-center justify-center space-x-2 py-3 px-4 rounded-2xl text-xs font-bold border transition-all bg-white border-blue-600 text-blue-600 shadow-sm";
+                if (btnIos) btnIos.className = "flex items-center justify-center space-x-2 py-3 px-4 rounded-2xl text-xs font-bold border transition-all bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200";
+            } else {
+                if (btnAndroid) btnAndroid.className = "flex items-center justify-center space-x-2 py-3 px-4 rounded-2xl text-xs font-bold border transition-all bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200";
+                if (btnIos) btnIos.className = "flex items-center justify-center space-x-2 py-3 px-4 rounded-2xl text-xs font-bold border transition-all bg-white dark:bg-neutral-800 border-blue-600 text-blue-600 shadow-sm";
+            }
+
+            // Tampilkan Toast info ganti device
+            const deviceLabel = device === 'android' ? 'ANDROID' : 'iOS';
+            showToast(`⚙️ ${translations[currentLang].deviceChange} ${deviceLabel}`);
+
+            // Render ulang produk agar tampilan badge device terbaru sinkron
+            renderProducts();
+        }
+
+        // Navigasi Slider Gambar
+        function slideImage(productId, direction, event) {
+            if (event) event.stopPropagation();
+
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            if (direction === 'next') {
+                product.activeImageIndex = (product.activeImageIndex + 1) % product.images.length;
+            } else {
+                product.activeImageIndex = (product.activeImageIndex - 1 + product.images.length) % product.images.length;
+            }
+
+            // Update DOM khusus bagian slider di card tertentu agar performa efisien
+            const sliderContainer = document.getElementById(`slider-content-${productId}`);
+            const dotsContainer = document.getElementById(`slider-dots-${productId}`);
+            if (sliderContainer && dotsContainer) {
+                sliderContainer.innerHTML = product.images[product.activeImageIndex];
+                
+                // Ganti status dots aktif
+                const dots = dotsContainer.querySelectorAll('span');
+                dots.forEach((dot, idx) => {
+                    if (idx === product.activeImageIndex) {
+                        dot.className = "w-4 h-1.5 bg-blue-600 rounded-full transition-all";
+                    } else {
+                        dot.className = "w-1.5 h-1.5 bg-neutral-300 dark:bg-neutral-600 rounded-full transition-all";
+                    }
+                });
+            }
+        }
+
+        // Render Kartu Produk dengan Filter & Sorting Pintar
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('product-empty-state');
+            if (!grid) return;
+            const t = translations[currentLang];
+
+            // 1. Ambil nilai filter
+            const query = document.getElementById('filter-search').value.toLowerCase().trim();
+            const minCrystal = parseInt(document.getElementById('filter-crystal-slider').value) || 0;
+            const minStars = parseInt(document.getElementById('filter-stars-slider').value) || 0;
+            const sortVal = document.getElementById('filter-sort').value;
+
+            // 2. Filter data
+            let filtered = products.filter(p => {
+                const matchesSearch = p.code.toLowerCase().includes(query) || 
+                                      p.crystal.toString().includes(query) || 
+                                      p.stars.toString().includes(query);
+                const matchesCrystal = p.crystal >= minCrystal;
+                const matchesStars = p.stars >= minStars;
+                return matchesSearch && matchesCrystal && matchesStars;
+            });
+
+            // 3. Sorting data
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortVal === 'crystal-desc') {
+                filtered.sort((a, b) => b.crystal - a.crystal);
+            }
+
+            // Tampilkan empty state jika hasil kosong
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            } else {
+                if (emptyState) emptyState.classList.add('hidden');
+            }
+
+            grid.innerHTML = '';
+            filtered.forEach(p => {
+                const countInCart = cart.filter(item => item.product.id === p.id).length;
+
+                const cardHtml = `
+                    <div class="bg-white dark:bg-neutral-900 rounded-[32px] border border-neutral-200 dark:border-neutral-800 p-6 flex flex-col justify-between hover:shadow-2xl hover:shadow-neutral-200/50 dark:hover:shadow-neutral-950/50 transition-all duration-300 relative group">
+                        
+                        <!-- Badge Top -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                            <span class="px-3 py-1 bg-neutral-900 dark:bg-neutral-800 text-white dark:text-neutral-200 rounded-full text-[10px] font-extrabold tracking-wider">
+                                ${p.code}
+                            </span>
+                            <div class="flex items-center space-x-1.5">
+                                <span class="px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 rounded-full text-[10px] font-extrabold tracking-wider border border-neutral-200 dark:border-neutral-700">
+                                    ${t.txtStockBadge}: ${p.stock}
+                                </span>
+                                <div class="flex items-center space-x-1.5 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-[10px] font-bold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                                    <span>100% FRESH</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SLOT GAMBAR / SLIDER CAROUSEL -->
+                        <div class="h-44 w-full bg-gradient-to-b from-neutral-50 to-white dark:from-neutral-850 dark:to-neutral-900 rounded-2xl mb-6 relative overflow-hidden border border-neutral-150 dark:border-neutral-800">
+                            <!-- Tombol Navigasi Kiri -->
+                            <button onclick="slideImage(${p.id}, 'prev', event)" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 dark:bg-neutral-800/90 hover:bg-white dark:hover:bg-neutral-700 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-neutral-700 dark:text-neutral-200 transition-all shadow-sm">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+
+                            <!-- Tombol Navigasi Kanan -->
+                            <button onclick="slideImage(${p.id}, 'next', event)" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 dark:bg-neutral-800/90 hover:bg-white dark:hover:bg-neutral-700 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-neutral-700 dark:text-neutral-200 transition-all shadow-sm">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+
+                            <!-- Kontainer Tampilan Gambar -->
+                            <div id="slider-content-${p.id}" class="w-full h-full select-none flex items-center justify-center">
+                                ${p.images[p.activeImageIndex]}
+                            </div>
+
+                            <!-- Indikator Dots -->
+                            <div id="slider-dots-${p.id}" class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 flex items-center space-x-1.5">
+                                <span class="${p.activeImageIndex === 0 ? 'w-4 h-1.5 bg-blue-600' : 'w-1.5 h-1.5 bg-neutral-300 dark:bg-neutral-600'} rounded-full transition-all"></span>
+                                <span class="${p.activeImageIndex === 1 ? 'w-4 h-1.5 bg-blue-600' : 'w-1.5 h-1.5 bg-neutral-300 dark:bg-neutral-600'} rounded-full transition-all"></span>
+                            </div>
+                        </div>
+
+                        <!-- Spesifikasi List -->
+                        <div class="space-y-3.5 mb-6">
+                            <div class="flex items-center justify-between py-1.5 border-b border-dashed border-neutral-150 dark:border-neutral-800">
+                                <span class="text-xs text-neutral-400 dark:text-neutral-500 font-medium flex items-center">
+                                    <span>Magic Crystal</span>
+                                    <img src="https://i.ibb.co/Q7WcWR11/1000095066-removebg-preview.png" class="h-4 w-4 ml-1.5 object-contain" alt="Magic Crystal Icon" />
+                                </span>
+                                <span class="text-sm font-extrabold text-neutral-900 dark:text-white flex items-center space-x-1.5">
+                                    <span class="crystal-container crystal-xs">
+                                        <span class="crystal"><span class="overlay-shading"></span></span>
+                                    </span>
+                                    <span>${p.crystal.toLocaleString()}</span>
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5 border-b border-dashed border-neutral-150 dark:border-neutral-800">
+                                <span class="text-xs text-neutral-400 dark:text-neutral-500 font-medium">${t.character}</span>
+                                <span class="text-sm font-extrabold text-neutral-900 dark:text-white flex items-center space-x-1">
+                                    <span class="text-amber-500">⭐</span>
+                                    <span>${p.stars}+</span>
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5 border-b border-dashed border-neutral-150 dark:border-neutral-800">
+                                <span class="text-xs text-neutral-400 dark:text-neutral-500 font-medium">${t.server}</span>
+                                <span class="text-xs font-bold text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 rounded-md uppercase tracking-wider">${p.server}</span>
+                            </div>
+                            <!-- Device Status -->
+                            <div class="flex items-center justify-between py-1.5">
+                                <span class="text-xs text-neutral-400 dark:text-neutral-500 font-medium">Device</span>
+                                <span class="flex items-center space-x-1 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-2.5 py-0.5 rounded-md">
+                                    <i data-lucide="${globalDevice === 'android' ? 'android' : 'smartphone'}" class="w-3.5 h-3.5"></i>
+                                    <span class="uppercase">${globalDevice}</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Harga & Action -->
+                        <div class="pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between mt-auto">
+                            <div>
+                                <span class="block text-[10px] text-neutral-400 dark:text-neutral-500 font-bold uppercase tracking-wider">Harga Akun</span>
+                                <span class="text-xl font-black text-neutral-950 dark:text-white">RP ${p.price.toLocaleString('id-ID')}</span>
+                            </div>
+                            
+                            <button onclick="addToCart(${p.id})" ${p.stock <= 0 ? 'disabled' : ''} class="inline-flex items-center justify-center p-3.5 rounded-2xl border transition-all ${p.stock <= 0 ? 'bg-neutral-200 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-800 text-neutral-400 dark:text-neutral-600 cursor-not-allowed' : 'bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 border-neutral-900 dark:border-white text-white dark:text-neutral-900 shadow-md shadow-neutral-200 dark:shadow-neutral-950'} relative">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                                ${countInCart > 0 ? `
+                                    <span class="absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-[9px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-neutral-900">
+                                        ${countInCart}
+                                    </span>
+                                ` : ''}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+            lucide.createIcons();
+        }
+
+        // Tambah Item ke Keranjang Belanja
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            
+            // Validasi ketersediaan stok
+            if (product.stock <= 0) {
+                showToast(currentLang === 'id' ? '❌ Stok habis!' : currentLang === 'en' ? '❌ Out of stock!' : '❌ 在庫切れ！');
+                return;
+            }
+
+            // Kurangi stok barang
+            product.stock--;
+
+            // Tambah baru ke dalam list cart
+            cart.push({ 
+                product: product, 
+                device: globalDevice, 
+                uniqueId: Date.now() + Math.random() // Unique ID
+            });
+
+            showToast(`🛒 ${translations[currentLang].toastAdded}`);
+            updateCartCount();
+            renderProducts();
+            renderCartItems();
+        }
+
+        // Hapus Satu Item Spesifik dari Keranjang Belanja
+        function removeSpecificFromCart(uniqueId) {
+            const index = cart.findIndex(item => item.uniqueId === uniqueId);
+            if (index > -1) {
+                const item = cart[index];
+                
+                // Kembalikan stok barang
+                item.product.stock++;
+
+                // Hapus dari keranjang
+                cart.splice(index, 1);
+                showToast(`🗑️ ${translations[currentLang].toastRemoved}`);
+            }
+
+            updateCartCount();
+            renderProducts();
+            renderCartItems();
+        }
+
+        // Update Counter Keranjang
+        function updateCartCount() {
+            const cartCountEl = document.getElementById('cart-count');
+            const cartTotalCountEl = document.getElementById('cart-total-count');
+            const cartTotalPriceEl = document.getElementById('cart-total-price');
+
+            if (cartCountEl) cartCountEl.textContent = cart.length;
+            if (cartTotalCountEl) cartTotalCountEl.textContent = cart.length;
+            
+            // Hitung total harga
+            const total = cart.reduce((sum, item) => sum + item.product.price, 0);
+            if (cartTotalPriceEl) cartTotalPriceEl.textContent = `RP ${total.toLocaleString('id-ID')}`;
+        }
+
+        // Buka/Tutup Modal Keranjang
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (modal) {
+                modal.classList.toggle('hidden');
+                if (!modal.classList.contains('hidden')) {
+                    renderCartItems();
+                }
+            }
+        }
+
+        // Render List Item di Keranjang
+        function renderCartItems() {
+            const container = document.getElementById('cart-items');
+            if (!container) return;
+            const t = translations[currentLang];
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 flex flex-col items-center justify-center">
+                        <span class="text-4xl mb-3">🛍️</span>
+                        <p class="text-xs text-neutral-400 dark:text-neutral-500 font-bold">${t.cartEmpty}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const p = item.product;
+                const itemHtml = `
+                    <div class="flex items-center justify-between p-4 bg-neutral-50 dark:bg-neutral-800/60 rounded-2xl border border-neutral-150 dark:border-neutral-800">
+                        <div class="flex items-start space-x-3.5">
+                            <div class="mt-1 flex items-center justify-center h-10">
+                                <span class="crystal-container crystal-sm">
+                                    <span class="crystal"><span class="overlay-shading"></span></span>
+                                </span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-neutral-900 dark:text-white text-sm">${p.code}</h4>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">${p.crystal.toLocaleString()} Magic Crystals</p>
+                                <p class="text-xs text-neutral-450 dark:text-neutral-500 font-semibold mt-1 flex items-center space-x-1">
+                                    <span>${t.character}: ${p.stars}+</span>
+                                    <span>•</span>
+                                    <span>${p.server}</span>
+                                </p>
+                                
+                                <!-- Toggle ganti OS per item di dalam keranjang -->
+                                <div class="mt-2.5 flex items-center space-x-1.5">
+                                    <button onclick="changeCartItemDevice(${index}, 'android')" class="px-2.5 py-1 rounded-xl text-[9px] font-black border transition-all ${
+                                        item.device === 'android' 
+                                        ? 'bg-blue-600 text-white border-blue-600' 
+                                        : 'bg-white dark:bg-neutral-800 text-neutral-500 dark:text-neutral-450 border-neutral-200 dark:border-neutral-700'
+                                    }">
+                                        ANDROID
+                                    </button>
+                                    <button onclick="changeCartItemDevice(${index}, 'ios')" class="px-2.5 py-1 rounded-xl text-[9px] font-black border transition-all ${
+                                        item.device === 'ios' 
+                                        ? 'bg-blue-600 text-white border-blue-600' 
+                                        : 'bg-white dark:bg-neutral-800 text-neutral-500 dark:text-neutral-450 border-neutral-200 dark:border-neutral-700'
+                                    }">
+                                        iOS
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-right flex flex-col items-end justify-between h-full min-h-[85px]">
+                            <button onclick="removeSpecificFromCart(${item.uniqueId})" class="text-neutral-400 hover:text-red-500 p-1 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                            <span class="font-extrabold text-neutral-900 dark:text-white text-xs sm:text-sm">RP ${p.price.toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', itemHtml);
+            });
+            lucide.createIcons();
+        }
+
+        // Ganti OS per Item di Keranjang
+        function changeCartItemDevice(index, device) {
+            cart[index].device = device;
+            renderCartItems();
+            renderProducts();
+            showToast(`⚙️ Device diubah ke ${device.toUpperCase()}`);
+        }
+
+        // Tampilkan Notifikasi Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (toastMsg) toastMsg.textContent = message;
+
+            const icon = document.getElementById('toast-icon');
+            if (icon) {
+                if (message.includes('🗑️')) icon.textContent = '🗑️';
+                else if (message.includes('⚙️')) icon.textContent = '⚙️';
+                else if (message.includes('❌')) icon.textContent = '❌';
+                else icon.textContent = '✨';
+            }
+
+            if (toast) {
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 2500);
+            }
+        }
+
+        // SISTEM CEKOUT OTOMATIS KE WA ATAU FB
+        function checkout(method) {
+            if (cart.length === 0) {
+                showToast(`❌ Keranjang masih kosong!`);
+                return;
+            }
+
+            // Menyusun format teks pesanan
+            let orderText = `*Halo Admin ZhuxyXinnz, Saya ingin membeli Akun Starter Slime Isekai Memories!*\n\n`;
+            orderText += `--------------------------------------\n`;
+            
+            let total = 0;
+            cart.forEach((item, index) => {
+                const p = item.product;
+                orderText += `${index + 1}. *Kode Akun:* ${p.code}\n`;
+                orderText += `   *Spesifikasi:* ${p.crystal.toLocaleString()} Crystals | ${p.stars}+ ★5 Char | ${p.server}\n`;
+                orderText += `   *Device pilihan:* ${item.device.toUpperCase()}\n`;
+                orderText += `   *Harga:* RP ${p.price.toLocaleString('id-ID')}\n`;
+                orderText += `--------------------------------------\n`;
+                total += p.price;
+            });
+
+            orderText += `*Total Pembayaran:* RP ${total.toLocaleString('id-ID')}\n\n`;
+            orderText += `Mohon info instruksi pembayaran selanjutnya ya Admin. Terima kasih!`;
+
+            const encodedText = encodeURIComponent(orderText);
+
+            if (method === 'wa') {
+                const waUrl = `https://wa.me/6282322646116?text=${encodedText}`;
+                window.open(waUrl, '_blank');
+            } else if (method === 'fb') {
+                copyToClipboard(orderText);
+                showToast(`📋 Format pesanan disalin! Mengarahkan ke Facebook...`);
+                setTimeout(() => {
+                    const fbUrl = `https://www.facebook.com/ZhuxyXinnz`;
+                    window.open(fbUrl, '_blank');
+                }, 1500);
+            }
+        }
+
+        // Helper Copy ke Clipboard dengan fallback iframe
+        function copyToClipboard(text) {
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            tempTextArea.setSelectionRange(0, 99999); /* Untuk mobile */
+            document.execCommand("copy");
+            document.body.removeChild(tempTextArea);
+        }
+    </script>
+</body>
+                  </html>
